@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sima ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff416c,#ff758c,#ffb6c1);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.yes {
+  background: white;
+  color: #ff3265;
+}
+
+.no {
+  background: #e82d58;
+  color: white;
+}
+
+#surprise {
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+.photo {
+  width: 85%;
+  max-width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 5px solid white;
+  box-shadow: 0 0 25px #fff;
+  margin-top: 15px;
+}
+
+.note {
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 20px;
+  line-height: 1.8;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 1;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.25); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- FIRST SCREEN -->
+
+  <div id="first">
+    <div class="heart">❤️</div>
+
+    <h1>Hey Sima! 🥰</h1>
+
+    <h2>Do you love me? 💗</h2>
+
+    <p>Be honest... I am waiting for your answer! 🙈</p>
+
+    <button class="yes" onclick="yesClick()">
+      YES ❤️
+    </button>
+
+    <button class="no" onclick="noClick()">
+      NO 🙈
+    </button>
+  </div>
+
+  <!-- SURPRISE SCREEN -->
+
+  <div id="surprise">
+
+    <h1>OMG!!! 😍</h1>
+
+    <h2>You Said YES!!! 💖</h2>
+
+    <p>I have a little surprise for you...</p>
+
+    <!-- PUT YOUR PHOTO IN THE SAME FOLDER -->
+    <img src="ourphoto.jpg" class="photo"
+         alt="Our special memory">
+
+    <div class="note">
+
+      <h2>Dear Sima ❤️</h2>
+
+      You are one of the most beautiful
+      parts of my life.
+
+      Your smile makes my day brighter,
+      and your happiness means so much to me.
+
+      I may not be perfect, but I promise
+      to always respect you, support your dreams,
+      and make beautiful memories together.
+
+      Never stop smiling, never stop dreaming,
+      and always remember how special you are.
+
+      <h2>I LOVE YOU SIMA! 💗</h2>
+
+      <p>Forever your special person ❤️</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function yesClick() {
+
+  document.getElementById("first").style.display = "none";
+
+  document.getElementById("surprise").style.display = "block";
+
+  for(let i=0; i<50; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+
+}
+
+function noClick() {
+  alert("Are you sure, Sima? 🥺💗");
+}
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  const emojis = ["❤️","💗","💕","💖","🥰","✨"];
+
+  heart.className = "floating";
+
+  heart.innerHTML =
+    emojis[Math.floor(Math.random()*emojis.length)];
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.fontSize =
+    (20 + Math.random()*25) + "px";
+
+  heart.style.animationDuration =
+    (3 + Math.random()*4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+  </html>
+  
